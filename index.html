@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHY 1115 — Complete Study Guide</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f13;
+            --surface: #18181f;
+            --surface2: #22222c;
+            --surface3: #2a2a36;
+            --border: #33334a;
+            --text: #e8e8f0;
+            --muted: #8888a0;
+            --accent1: #7c6df0;
+            --accent2: #4ecdc4;
+            --accent3: #ff6b6b;
+            --accent4: #f7c948;
+            --accent5: #51cf66;
+            --star: #ffd700;
+            --most: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, #1a1040 0%, #0f1a2e 50%, #0f2318 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(124, 109, 240, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(124, 109, 240, 0.2);
+            border: 1px solid rgba(124, 109, 240, 0.4);
+            color: #a89df7;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--accent1);
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            font-size: 15px;
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .legend-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .badge-imp {
+            background: rgba(78, 205, 196, 0.2);
+            border: 1px solid var(--accent2);
+            color: var(--accent2);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-most {
+            background: rgba(255, 71, 87, 0.2);
+            border: 1px solid var(--most);
+            color: var(--most);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-exam {
+            background: rgba(247, 201, 72, 0.2);
+            border: 1px solid var(--accent4);
+            color: var(--accent4);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ── NAV ── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 19, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 14px 16px;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: var(--text);
+            border-bottom-color: var(--border);
+        }
+
+        .nav-btn.active {
+            color: var(--accent1);
+            border-bottom-color: var(--accent1);
+        }
+
+        /* ── LAYOUT ── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* ── SECTION HEADER ── */
+        .sec-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .sec-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .sec-title {
+            font-family: 'Lora', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sec-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* ── TOPIC CARD ── */
+        .topic-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .topic-header {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            user-select: none;
+        }
+
+        .topic-header:hover {
+            background: var(--surface2);
+        }
+
+        .topic-title {
+            font-size: 17px;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .topic-body {
+            padding: 24px;
+        }
+
+        /* importance ring */
+        .ring {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .ring-imp {
+            background: var(--accent2);
+            box-shadow: 0 0 8px var(--accent2);
+        }
+
+        .ring-most {
+            background: var(--most);
+            box-shadow: 0 0 8px var(--most);
+        }
+
+        .ring-normal {
+            background: var(--muted);
+        }
+
+        /* ── CONTENT ELEMENTS ── */
+        h3 {
+            font-family: 'Lora', serif;
+            font-size: 18px;
+            color: var(--accent2);
+            margin: 28px 0 10px;
+        }
+
+        h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: #c8c8d8;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            color: #c8c8d8;
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ── EQUATION BOX ── */
+        .eq-box {
+            background: #0d1520;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-left: 3px solid var(--accent2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #7eeee8;
+            overflow-x: auto;
+        }
+
+        .eq-box .eq-label {
+            display: block;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .eq-main {
+            font-size: 16px;
+            color: #a0f0ea;
+        }
+
+        /* ── DEFINITION BOX ── */
+        .def-box {
+            background: rgba(124, 109, 240, 0.08);
+            border-left: 3px solid var(--accent1);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin: 12px 0;
+        }
+
+        .def-box .def-term {
+            font-weight: 700;
+            color: #a89df7;
+            font-size: 15px;
+        }
+
+        .def-box p {
+            margin-bottom: 0;
+        }
+
+        /* ── IMPORTANT NOTE ── */
+        .note-box {
+            background: rgba(247, 201, 72, 0.08);
+            border: 1px solid rgba(247, 201, 72, 0.3);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .note-box::before {
+            content: '💡 Key Point: ';
+            font-weight: 700;
+            color: var(--accent4);
+        }
+
+        /* ── DIAGRAM ── */
+        .diagram-wrap {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-wrap svg {
+            max-width: 100%;
+        }
+
+        .diagram-caption {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* ── SOLVED EXAMPLE ── */
+        .solved {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .solved-q {
+            background: rgba(81, 207, 102, 0.1);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            font-weight: 700;
+            color: var(--accent5);
+            font-size: 14px;
+        }
+
+        .solved-q::before {
+            content: '📝 Solved Example: ';
+        }
+
+        .solved-body {
+            padding: 18px 20px;
+        }
+
+        .solved-step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent1);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .solved-ans {
+            background: rgba(81, 207, 102, 0.08);
+            border: 1px solid rgba(81, 207, 102, 0.3);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent5);
+        }
+
+        .solved-ans::before {
+            content: 'Answer: ';
+            font-weight: 700;
+        }
+
+        /* ── COMPARE TABLE ── */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .comp-table th {
+            background: var(--surface3);
+            color: var(--accent2);
+            font-weight: 700;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--accent2);
+        }
+
+        .comp-table td {
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border);
+            color: #c8c8d8;
+            vertical-align: top;
+        }
+
+        .comp-table tr:nth-child(even) td {
+            background: var(--surface2);
+        }
+
+        /* ── EXAM TIPS ── */
+        .exam-tip {
+            background: rgba(255, 71, 87, 0.08);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .exam-tip::before {
+            content: '🎯 Exam Tip: ';
+            font-weight: 700;
+            color: var(--most);
+        }
+
+        /* ── OVERVIEW GRID ── */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .ov-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .ov-card:hover {
+            border-color: var(--accent1);
+            transform: translateY(-2px);
+        }
+
+        .ov-card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .ov-card-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .ov-card-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .ov-card .badge-most,
+        .ov-card .badge-imp {
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* ── FORMULA SHEET ── */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media(max-width: 640px) {
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .f-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .f-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .f-eq {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #a0f0ea;
+        }
+
+        .f-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── WAVES ── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media(max-width: 640px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── ACCORDION toggle ── */
+        .topic-header .toggle {
+            color: var(--muted);
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .topic-card.open .toggle {
+            transform: rotate(180deg);
+        }
+
+        .topic-body {
+            display: none;
+        }
+
+        .topic-card.open .topic-body {
+            display: block;
+        }
+
+        /* print */
+        @media print {
+
+            .nav,
+            .hero {
+                page-break-after: always;
+            }
+
+            .section {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-tag">AUST · PHY 1115 · BSc CSE Year 1</div>
+        <h1>Physics <span>Complete</span> Study Guide</h1>
+        <p class="hero-sub">Everything you need to score high in the final exam — theory, diagrams, equations,
+            derivations, and solved problems.</p>
+        <div class="legend-row">
+            <div class="legend-item"><span class="badge-most">★★ MOST IMPORTANT</span> — Appears almost every exam</div>
+            <div class="legend-item"><span class="badge-imp">★ IMPORTANT</span> — Frequently tested</div>
+            <div class="legend-item"><span class="badge-exam">📋 EXAM TIP</span> — Common question patterns</div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+        <button class="nav-btn" onclick="showSection('shm')">Oscillations & SHM</button>
+        <button class="nav-btn" onclick="showSection('waves')">Waves</button>
+        <button class="nav-btn" onclick="showSection('interference')">Interference</button>
+        <button class="nav-btn" onclick="showSection('diffraction')">Diffraction</button>
+        <button class="nav-btn" onclick="showSection('polarization')">Polarization</button>
+        <button class="nav-btn" onclick="showSection('magnetism')">Magnetism</button>
+        <button class="nav-btn" onclick="showSection('emag')">Electromagnetism</button>
+        <button class="nav-btn" onclick="showSection('semiconductor')">Semiconductor</button>
+        <button class="nav-btn" onclick="showSection('formulas')">Formula Sheet</button>
+    </nav>
+
+    <!-- ══════════════════════════ OVERVIEW ══════════════════════════ -->
+    <section class="section active" id="overview">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(124,109,240,0.15);">🗺️</div>
+                <div>
+                    <div class="sec-title">Course Overview</div>
+                    <div class="sec-subtitle">PHY 1115 — Physics for BSc CSE, Year 1 Sem 1</div>
+                </div>
+            </div>
+
+            <p style="color:#c8c8d8;">Based on the final exam questions (2024), quizzes, and midterm papers, here is
+                what the exam focuses on. Click any topic card below to jump to that section.</p>
+
+            <div class="overview-grid">
+                <div class="ov-card" onclick="showSection('shm')">
+                    <div class="ov-card-icon">🌀</div>
+                    <div class="ov-card-title">Oscillations & SHM</div>
+                    <div class="ov-card-sub">Simple harmonic, damped, forced — equations & derivations</div>
+                    <span class="badge-most">★★ MOST IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('waves')">
+                    <div class="ov-card-icon">〰️</div>
+                    <div class="ov-card-title">Waves</div>
+                    <div class="ov-card-sub">Progressive, standing waves, energy per unit volume</div>
+                    <span class="badge-most">★★ MOST IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('magnetism')">
+                    <div class="ov-card-icon">🧲</div>
+                    <div class="ov-card-title">Magnetism</div>
+                    <div class="ov-card-sub">Biot-Savart, Ampere's law, magnetic dipole, circular motion</div>
+                    <span class="badge-most">★★ MOST IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('interference')">
+                    <div class="ov-card-icon">💡</div>
+                    <div class="ov-card-title">Interference</div>
+                    <div class="ov-card-sub">Young's, thin film, Newton's rings — coherent sources</div>
+                    <span class="badge-most">★★ MOST IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('diffraction')">
+                    <div class="ov-card-icon">🔬</div>
+                    <div class="ov-card-title">Diffraction</div>
+                    <div class="ov-card-sub">Single slit, grating, dispersive power, Bragg's law</div>
+                    <span class="badge-imp">★ IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('polarization')">
+                    <div class="ov-card-icon">🔄</div>
+                    <div class="ov-card-title">Polarization</div>
+                    <div class="ov-card-sub">Brewster's law, Malus law, Nicol prism</div>
+                    <span class="badge-imp">★ IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('emag')">
+                    <div class="ov-card-icon">⚡</div>
+                    <div class="ov-card-title">Electromagnetism</div>
+                    <div class="ov-card-sub">Faraday's law, inductance, RL circuits, solenoid</div>
+                    <span class="badge-most">★★ MOST IMPORTANT</span>
+                </div>
+                <div class="ov-card" onclick="showSection('semiconductor')">
+                    <div class="ov-card-icon">💻</div>
+                    <div class="ov-card-title">Semiconductor</div>
+                    <div class="ov-card-sub">Band theory, Fermi level, conductivity, Hall effect</div>
+                    <span class="badge-imp">★ IMPORTANT</span>
+                </div>
+            </div>
+
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">📊 Exam Pattern Analysis — What's Most Likely</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>Based on Fall 2024 Final, Quiz 1A, Quiz 2A, Quiz 3A, and the Midterm papers:</p>
+                    <table class="comp-table">
+                        <tr>
+                            <th>Topic</th>
+                            <th>Exam Appearance</th>
+                            <th>Typical Mark</th>
+                            <th>Type</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Magnetism</strong> — rectangular loop as dipole, Ampere's law, force on wire
+                            </td>
+                            <td><span class="badge-most">★★ EVERY EXAM</span></td>
+                            <td>6.5–7</td>
+                            <td>Derivation + Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SHM</strong> — differential equation, energy, spring problems</td>
+                            <td><span class="badge-most">★★ EVERY EXAM</span></td>
+                            <td>6.5–7</td>
+                            <td>Derivation + Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Waves</strong> — energy of progressive wave, wave equation proof</td>
+                            <td><span class="badge-most">★★ FINAL + QUIZ</span></td>
+                            <td>6.5</td>
+                            <td>Derivation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interference</strong> — thin film, Newton's rings, coherent sources</td>
+                            <td><span class="badge-most">★★ FINAL + QUIZ</span></td>
+                            <td>4–6.5</td>
+                            <td>Theory + Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diffraction</strong> — grating, single slit, dispersive power</td>
+                            <td><span class="badge-imp">★ FINAL</span></td>
+                            <td>6.5–7</td>
+                            <td>Derivation + Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Electromagnetism</strong> — Faraday's law, inductance, solenoid</td>
+                            <td><span class="badge-most">★★ MIDTERM + FINAL</span></td>
+                            <td>7</td>
+                            <td>Derivation + Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Semiconductor</strong> — Fermi level, band gap, conductivity</td>
+                            <td><span class="badge-imp">★ MIDTERM</span></td>
+                            <td>3.5–7</td>
+                            <td>Numerical</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polarization</strong> — Brewster, Malus, Nicol</td>
+                            <td><span class="badge-imp">★ FINAL</span></td>
+                            <td>2–4</td>
+                            <td>Theory</td>
+                        </tr>
+                    </table>
+                    <div class="note-box">The Final Exam is 50 marks, 6 questions, answer any 4. Each question has 3
+                        parts (a, b, c). Usually: (a) = short theory [2 marks], (b) = derivation [6.5 marks], (c) =
+                        numerical [4 marks]. Focus most effort on the long (b) derivations — they carry the most weight.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ OSCILLATIONS & SHM ══════════════════════════ -->
+    <section class="section" id="shm">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(255,71,87,0.15);">🌀</div>
+                <div>
+                    <div class="sec-title">Oscillations & SHM</div>
+                    <div class="sec-subtitle"><span class="badge-most">★★ MOST IMPORTANT</span> — Appears in Final, Quiz
+                        3A, Midterm</div>
+                </div>
+            </div>
+
+            <!-- SHM Basics -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">What is Simple Harmonic Motion (SHM)?</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>SHM is a type of periodic motion where the <strong>restoring force is directly proportional to
+                            the displacement</strong> from the equilibrium position, and is always directed toward the
+                        equilibrium.</p>
+
+                    <div class="def-box">
+                        <div class="def-term">Definition:</div>
+                        <p>A particle executes SHM if its acceleration is always directed toward a fixed point
+                            (equilibrium) and its magnitude is proportional to the displacement from that point.</p>
+                    </div>
+
+                    <h3>Displacement Equation</h3>
+                    <p>The displacement x at time t is:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Displacement (SHM)</span>
+                        <div class="eq-main">x(t) = xₘ cos(ωt + φ)</div>
+                    </div>
+                    <p>Where: <strong>xₘ</strong> = amplitude (max displacement), <strong>ω</strong> = angular frequency
+                        (rad/s), <strong>φ</strong> = phase constant (depends on initial conditions)</p>
+
+                    <h3>Key Quantities</h3>
+                    <div class="formula-grid">
+                        <div class="f-card">
+                            <div class="f-name">Angular Frequency</div>
+                            <div class="f-eq">ω = √(k/m)</div>
+                            <div class="f-note">k = spring constant, m = mass</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Frequency</div>
+                            <div class="f-eq">f = ω / 2π = 1/T</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Time Period</div>
+                            <div class="f-eq">T = 2π√(m/k)</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Velocity</div>
+                            <div class="f-eq">v = -ωxₘ sin(ωt + φ)</div>
+                            <div class="f-note">v_max = ωxₘ (at equilibrium)</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Acceleration</div>
+                            <div class="f-eq">a = -ω²xₘ cos(ωt + φ) = -ω²x</div>
+                            <div class="f-note">a_max = ω²xₘ (at extreme positions)</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Velocity from displacement</div>
+                            <div class="f-eq">v = ω√(xₘ² - x²)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Differential Equation (MOST IMPORTANT) -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Differential Equation of SHM — Full Derivation</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>This is <strong>the most frequently asked derivation</strong>. Learn it completely.</p>
+                    <h3>Derivation</h3>
+                    <p><strong>Step 1:</strong> By Newton's 2nd law, for a spring-mass system, the restoring force is:
+                    </p>
+                    <div class="eq-box">F = -kx &nbsp; (restoring force, directed toward equilibrium)</div>
+                    <p><strong>Step 2:</strong> By Newton's 2nd law F = ma, and a = d²x/dt²:</p>
+                    <div class="eq-box">m(d²x/dt²) = -kx</div>
+                    <p><strong>Step 3:</strong> Rearranging:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Differential Equation of SHM</span>
+                        <div class="eq-main">d²x/dt² + (k/m)x = 0</div>
+                    </div>
+                    <p><strong>Step 4:</strong> Let ω² = k/m, then:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Standard Form</span>
+                        <div class="eq-main">d²x/dt² + ω²x = 0</div>
+                    </div>
+                    <p><strong>Step 5:</strong> The general solution of this equation is:</p>
+                    <div class="eq-box">x(t) = A cos(ωt) + B sin(ωt) = xₘ cos(ωt + φ)</div>
+                    <p>where xₘ = √(A² + B²) is the amplitude and φ is determined by initial conditions.</p>
+
+                    <div class="note-box">If at t=0, x = xₘ and v=0 (released from rest at amplitude), then φ = 0 and
+                        x(t) = xₘ cos(ωt).</div>
+
+                    <h3>Show y = A cos ωt + A sin ωt is SHM</h3>
+                    <p>This is also asked directly in the final exam! (Q3c from Final)</p>
+                    <div class="solved">
+                        <div class="solved-q">Show that y = A cos ωt + A sin ωt satisfies the wave equation</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Differentiate once: dy/dt = -Aω sin ωt + Aω cos ωt</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Differentiate again: d²y/dt² = -Aω² cos ωt - Aω² sin ωt = -ω²(A cos ωt + A sin ωt)
+                                </div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Therefore: d²y/dt² = -ω²y</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>Rearranging: d²y/dt² + ω²y = 0 — This is exactly the SHM equation. ✓</div>
+                            </div>
+                            <div class="solved-ans">This is SHM with amplitude = A√2 (since A² + A² = 2A²) and angular
+                                frequency ω</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energy in SHM (MOST IMPORTANT) -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Mechanical Energy in SHM — Derivation & Conservation</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <h3>Potential Energy (PE)</h3>
+                    <p>The potential energy stored in the spring when displaced by x:</p>
+                    <div class="eq-box">U = (1/2)kx² = (1/2)mω²x² = (1/2)mω²xₘ²cos²(ωt + φ)</div>
+
+                    <h3>Kinetic Energy (KE)</h3>
+                    <p>The kinetic energy of the mass at velocity v:</p>
+                    <div class="eq-box">K = (1/2)mv² = (1/2)mω²xₘ²sin²(ωt + φ)</div>
+
+                    <h3>Total Mechanical Energy</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Total Energy (Conserved)</span>
+                        <div class="eq-main">E = K + U = (1/2)mω²xₘ² = (1/2)kxₘ²</div>
+                    </div>
+                    <div class="note-box">Total mechanical energy is CONSTANT and depends only on the amplitude xₘ. This
+                        proves energy is conserved in SHM. Since sin²θ + cos²θ = 1, the sum K+U is always constant.
+                    </div>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                            <text x="250" y="20" fill="#8888a0" font-size="11" text-anchor="middle"
+                                font-family="Nunito">Energy vs Displacement in SHM</text>
+                            <!-- Axes -->
+                            <line x1="60" y1="170" x2="460" y2="170" stroke="#33334a" stroke-width="1.5" />
+                            <line x1="260" y1="30" x2="260" y2="175" stroke="#33334a" stroke-width="1.5"
+                                stroke-dasharray="4,3" />
+                            <text x="262" y="25" fill="#8888a0" font-size="10" font-family="Nunito">E (total)</text>
+                            <!-- Total E line -->
+                            <line x1="60" y1="50" x2="460" y2="50" stroke="#4ecdc4" stroke-width="2" />
+                            <text x="462" y="54" fill="#4ecdc4" font-size="11" font-family="Nunito">E</text>
+                            <!-- PE curve (parabola) -->
+                            <path d="M 60,50 Q 160,170 260,170 Q 360,170 460,50" fill="none" stroke="#ff6b6b"
+                                stroke-width="2" />
+                            <text x="170" y="165" fill="#ff6b6b" font-size="11" font-family="Nunito">U (PE)</text>
+                            <!-- KE curve (inverted parabola) -->
+                            <path d="M 60,50 Q 160,30 260,50 Q 360,30 460,50" fill="none" stroke="#7c6df0"
+                                stroke-width="2" />
+                            <text x="190" y="42" fill="#7c6df0" font-size="11" font-family="Nunito">K (KE)</text>
+                            <!-- x axis labels -->
+                            <text x="60" y="185" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">-xₘ</text>
+                            <text x="260" y="185" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">0</text>
+                            <text x="460" y="185" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">+xₘ</text>
+                            <text x="250" y="197" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Displacement →</text>
+                        </svg>
+                        <div class="diagram-caption">At equilibrium (x=0): KE is maximum, PE=0. At extremes (x=±xₘ): PE
+                            is maximum, KE=0. Total energy stays constant.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Damped SHM -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Damped Simple Harmonic Motion</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When a resistive force (damping) acts on an oscillating body, the amplitude gradually decreases.
+                        This is <strong>damped SHM</strong>.</p>
+
+                    <h3>Forces Acting</h3>
+                    <ul>
+                        <li>Restoring force: F₁ = -kx</li>
+                        <li>Damping force (proportional to velocity): F₂ = -b(dx/dt) where b = damping constant</li>
+                    </ul>
+
+                    <h3>Differential Equation of Damped SHM</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Newton's 2nd Law</span>
+                        m(d²x/dt²) = -kx - b(dx/dt)
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Rearranged (Standard Form)</span>
+                        <div class="eq-main">m(d²x/dt²) + b(dx/dt) + kx = 0</div>
+                    </div>
+                    <p>The solution is: x(t) = xₘ e^(−bt/2m) cos(ω't + φ)</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Damped Angular Frequency</span>
+                        ω' = √(ω₀² − (b/2m)²) where ω₀ = √(k/m)
+                    </div>
+                    <div class="note-box">The amplitude decays exponentially as xₘ e^(−bt/2m). The more the damping b,
+                        the faster the amplitude decreases.</div>
+                </div>
+            </div>
+
+            <!-- Forced Oscillations -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Forced Harmonic Motion & Maximum Amplitude</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When an external periodic force F₀ cos(ωt) is applied to a damped oscillator, it executes
+                        <strong>forced oscillations</strong>.</p>
+
+                    <h3>Differential Equation of Forced SHM</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">With external force F₀ cos(ωt)</span>
+                        <div class="eq-main">m(d²x/dt²) + b(dx/dt) + kx = F₀ cos(ωt)</div>
+                    </div>
+
+                    <h3>Expression for Maximum (Resonant) Amplitude</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Amplitude of forced oscillation</span>
+                        <div class="eq-main">xₘ = F₀ / √[(mω² − k)² + b²ω²]</div>
+                    </div>
+                    <div class="note-box">Maximum amplitude (resonance) occurs when the driving frequency ω equals the
+                        natural frequency ω₀ = √(k/m). At resonance: xₘ_max = F₀/(bω₀)</div>
+
+                    <div class="exam-tip">The final exam Q2b asks: "Build differential equation of forced harmonic
+                        motion. Hence establish expression for its maximum amplitude." Write both the diff equation AND
+                        the amplitude formula with derivation.</div>
+                </div>
+            </div>
+
+            <!-- Torsional Pendulum -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Torsional Pendulum — Properties & Torsional Constant</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>A torsional pendulum is a disk suspended by a wire that twists (undergoes angular SHM).</p>
+                    <h3>Properties of Torsional Pendulum Motion</h3>
+                    <ul>
+                        <li>The restoring torque τ = −Cθ, where C = torsional constant, θ = angular displacement</li>
+                        <li>Equation of motion: I(d²θ/dt²) = −Cθ → d²θ/dt² + (C/I)θ = 0 (angular SHM)</li>
+                        <li>Angular frequency: ω = √(C/I)</li>
+                    </ul>
+                    <div class="eq-box">
+                        <span class="eq-label">Time Period of Torsional Pendulum</span>
+                        <div class="eq-main">T = 2π√(I/C)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Torsional Constant</span>
+                        <div class="eq-main">C = (4π²I) / T²</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">An irregularly shaped object has T = 4.76 s and I = 6.12×10⁻⁴ kg·m². Find
+                            torsional constant C.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>C = 4π²I / T²</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>C = 4 × (3.14159)² × 6.12×10⁻⁴ / (4.76)²</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>C = 4 × 9.87 × 6.12×10⁻⁴ / 22.66</div>
+                            </div>
+                            <div class="solved-ans">C ≈ 1.067 × 10⁻³ N·m/rad</div>
+                        </div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Spring (k=65 N/m, m=680 g) pulled 11 cm. Find angular frequency,
+                            frequency, and period.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>ω = √(k/m) = √(65/0.680) = √95.59 ≈ 9.78 rad/s</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>f = ω/2π = 9.78/6.283 ≈ 1.56 Hz</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>T = 1/f = 1/1.56 ≈ 0.643 s</div>
+                            </div>
+                            <div class="solved-ans">ω ≈ 9.78 rad/s, f ≈ 1.56 Hz, T ≈ 0.643 s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ WAVES ══════════════════════════ -->
+    <section class="section" id="waves">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(78,205,196,0.15);">〰️</div>
+                <div>
+                    <div class="sec-title">Waves</div>
+                    <div class="sec-subtitle"><span class="badge-most">★★ MOST IMPORTANT</span> — Q3 in Final Exam</div>
+                </div>
+            </div>
+
+            <!-- Standing Wave -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Standing Wave Pattern on a String</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>A standing wave (stationary wave) is formed by the superposition of two identical waves
+                        travelling in opposite directions along a string.</p>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+                            <!-- String base line -->
+                            <line x1="40" y1="80" x2="460" y2="80" stroke="#33334a" stroke-width="1" />
+                            <!-- Fundamental mode -->
+                            <path d="M 40,80 Q 250,20 460,80" fill="none" stroke="#4ecdc4" stroke-width="2.5" />
+                            <path d="M 40,80 Q 250,140 460,80" fill="none" stroke="#4ecdc4" stroke-width="2.5"
+                                stroke-dasharray="5,3" />
+                            <!-- Labels -->
+                            <text x="250" y="14" fill="#4ecdc4" font-size="11" text-anchor="middle"
+                                font-family="Nunito">Antinode (max amplitude)</text>
+                            <text x="40" y="95" fill="#8888a0" font-size="10" font-family="Nunito">N</text>
+                            <text x="455" y="95" fill="#8888a0" font-size="10" font-family="Nunito">N</text>
+                            <text x="250" y="95" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Antinode (A)</text>
+                            <!-- dots for nodes -->
+                            <circle cx="40" cy="80" r="4" fill="#ff6b6b" />
+                            <circle cx="460" cy="80" r="4" fill="#ff6b6b" />
+                            <text x="250" y="155" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Fundamental Mode (1st Harmonic) — L = λ/2</text>
+                        </svg>
+                        <div class="diagram-caption">Nodes (N) = points of zero displacement. Antinodes (A) = points of
+                            maximum displacement. They alternate along the string.</div>
+                    </div>
+
+                    <h3>Key Facts About Standing Waves</h3>
+                    <ul>
+                        <li>Nodes are points that never move (zero amplitude)</li>
+                        <li>Antinodes have maximum amplitude</li>
+                        <li>Distance between two adjacent nodes = λ/2</li>
+                        <li>For a string of length L fixed at both ends: L = nλ/2 (n = 1, 2, 3...)</li>
+                        <li>Frequencies: fₙ = n × v/2L (harmonic series)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Energy of Progressive Wave — MOST IMPORTANT -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Energy Per Unit Volume of a Plane Progressive Wave — Full Derivation
+                    </div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>This is <strong>directly asked in Q3b of the Final Exam</strong>. Learn this derivation
+                        perfectly.</p>
+
+                    <h3>Derivation</h3>
+                    <p>Consider a plane progressive (travelling) wave:</p>
+                    <div class="eq-box">y = a sin(2π/λ)(vt − x) = a sin(ωt − kx)</div>
+
+                    <p><strong>Step 1 — Kinetic Energy:</strong></p>
+                    <p>Velocity of a particle: dy/dt = aω cos(ωt − kx)</p>
+                    <p>KE per unit volume = (1/2)ρ(dy/dt)² = (1/2)ρ a²ω² cos²(ωt − kx)</p>
+
+                    <p><strong>Step 2 — Potential Energy:</strong></p>
+                    <p>PE per unit volume = (1/2)ρ v²(dy/dx)² = (1/2)ρ a²ω² cos²(ωt − kx)</p>
+                    <p>(Using dy/dx = −ak cos(ωt − kx) and v = ω/k)</p>
+
+                    <p><strong>Step 3 — Total Energy per unit volume (instantaneous):</strong></p>
+                    <div class="eq-box">E = KE + PE = ρ a²ω² cos²(ωt − kx)</div>
+
+                    <p><strong>Step 4 — Average (Time-Averaged) Energy per unit volume:</strong></p>
+                    <p>Since &lt;cos²(ωt − kx)&gt; = 1/2 (time average):</p>
+                    <div class="eq-box">
+                        <span class="eq-label">FINAL RESULT — Energy per unit volume of progressive wave</span>
+                        <div class="eq-main">E = (1/2)ρ a²ω²</div>
+                    </div>
+                    <p>Since ω = 2πn (where n = frequency):</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Alternative form</span>
+                        <div class="eq-main">E = 2π²ρn²a²</div>
+                    </div>
+                    <div class="note-box">The energy is proportional to: amplitude squared (a²), frequency squared (n²),
+                        and density (ρ). Doubling amplitude → 4× energy. Doubling frequency → 4× energy.</div>
+
+                    <div class="exam-tip">The exact formula E = 2π²n²a²ρ is given in the exam question. Show the full
+                        derivation starting from particle velocity dy/dt.</div>
+                </div>
+            </div>
+
+            <!-- Wave Equation -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Show y = A cos ωt + A sin ωt is Solution of Wave Equation</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>This is Q3c in the Final Exam. The wave equation (for a string) is:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Wave Equation</span>
+                        <div class="eq-main">∂²y/∂t² = v² (∂²y/∂x²)</div>
+                    </div>
+                    <p>For the SHM-type equation (which Q3c refers to):</p>
+                    <div class="eq-box">d²y/dt² + ω²y = 0</div>
+
+                    <div class="solved">
+                        <div class="solved-q">Show that y = A cos ωt + A sin ωt is a solution</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Given: y = A cos ωt + A sin ωt</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>dy/dt = −Aω sin ωt + Aω cos ωt</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>d²y/dt² = −Aω² cos ωt − Aω² sin ωt = −ω²(A cos ωt + A sin ωt) = −ω²y</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>∴ d²y/dt² + ω²y = 0 ✓ — This is the SHM/wave equation.</div>
+                            </div>
+                            <div class="solved-ans">The amplitude of this motion = A√(1²+1²) = A√2, angular frequency =
+                                ω</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ INTERFERENCE ══════════════════════════ -->
+    <section class="section" id="interference">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(247,201,72,0.15);">💡</div>
+                <div>
+                    <div class="sec-title">Interference of Light</div>
+                    <div class="sec-subtitle"><span class="badge-most">★★ MOST IMPORTANT</span> — Q5 in Final Exam,
+                        includes Newton's rings numerical</div>
+                </div>
+            </div>
+
+            <!-- Coherent Sources -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Coherent Sources & Young's Double Slit</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Coherent Sources:</div>
+                        <p>Two sources are coherent if they emit light of the same frequency, same wavelength, and have
+                            a constant phase difference (preferably zero). They must originate from the same primary
+                            source.</p>
+                    </div>
+
+                    <h3>Conditions for Interference</h3>
+                    <ul>
+                        <li>The coherent sources must have originated from a single source of monochromatic light</li>
+                        <li>The two interfering waves must have the same amplitude</li>
+                        <li>The separation between two sources should be very small compared to the distance to the
+                            screen</li>
+                        <li>The two waves must travel in nearly the same direction</li>
+                    </ul>
+
+                    <h3>Young's Double Slit — Key Formulae</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Path difference for bright fringes (maxima)</span>
+                        d sin θ = mλ &nbsp;&nbsp; (m = 0, ±1, ±2, ...)
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Path difference for dark fringes (minima)</span>
+                        d sin θ = (m + 1/2)λ
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Fringe width (distance between adjacent bright/dark fringes)</span>
+                        <div class="eq-main">β = λD/d</div>
+                    </div>
+                    <p>Where: λ = wavelength, D = slit-to-screen distance, d = slit separation</p>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Screen S0 -->
+                            <rect x="40" y="60" width="8" height="80" fill="none" stroke="#33334a" stroke-width="2" />
+                            <text x="25" y="105" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">S₀</text>
+                            <!-- Screen B with slits -->
+                            <rect x="200" y="40" width="8" height="60" fill="none" stroke="#33334a" stroke-width="2" />
+                            <rect x="200" y="100" width="8" height="60" fill="none" stroke="#33334a" stroke-width="2" />
+                            <text x="204" y="102" fill="#f7c948" font-size="9" text-anchor="middle"
+                                font-family="Nunito">S₁</text>
+                            <text x="204" y="135" fill="#f7c948" font-size="9" text-anchor="middle"
+                                font-family="Nunito">S₂</text>
+                            <!-- Screen C -->
+                            <rect x="430" y="30" width="8" height="140" fill="none" stroke="#7c6df0" stroke-width="2" />
+                            <text x="450" y="100" fill="#7c6df0" font-size="10" font-family="Nunito">C</text>
+                            <!-- Fringes on screen C -->
+                            <line x1="431" y1="55" x2="437" y2="55" stroke="#f7c948" stroke-width="3" />
+                            <line x1="431" y1="75" x2="437" y2="75" stroke="#f7c948" stroke-width="3" />
+                            <line x1="431" y1="95" x2="437" y2="95" stroke="#f7c948" stroke-width="3" />
+                            <line x1="431" y1="115" x2="437" y2="115" stroke="#f7c948" stroke-width="3" />
+                            <line x1="431" y1="135" x2="437" y2="135" stroke="#f7c948" stroke-width="3" />
+                            <line x1="431" y1="155" x2="437" y2="155" stroke="#f7c948" stroke-width="3" />
+                            <!-- Rays -->
+                            <line x1="48" y1="100" x2="200" y2="85" stroke="#4ecdc4" stroke-width="1"
+                                stroke-dasharray="4,3" />
+                            <line x1="48" y1="100" x2="200" y2="115" stroke="#4ecdc4" stroke-width="1"
+                                stroke-dasharray="4,3" />
+                            <line x1="208" y1="85" x2="430" y2="95" stroke="#4ecdc4" stroke-width="1"
+                                stroke-dasharray="4,3" />
+                            <line x1="208" y1="115" x2="430" y2="95" stroke="#4ecdc4" stroke-width="1"
+                                stroke-dasharray="4,3" />
+                            <!-- D label -->
+                            <line x1="208" y1="185" x2="430" y2="185" stroke="#8888a0" stroke-width="1" />
+                            <text x="319" y="197" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">D (slit to screen distance)</text>
+                            <!-- d label -->
+                            <line x1="220" y1="85" x2="220" y2="115" stroke="#ff6b6b" stroke-width="1" />
+                            <text x="222" y="103" fill="#ff6b6b" font-size="9" font-family="Nunito">d</text>
+                        </svg>
+                        <div class="diagram-caption">Young's Double Slit Setup. Light from S₀ diffracts through S₁ and
+                            S₂, which act as coherent sources. They overlap at screen C to form bright and dark fringes.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thin Film Interference -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Thin Film Interference — Conditions for Bright & Dark</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When light falls on a thin transparent film (soap film, glass plate), it reflects from both the
+                        top and bottom surfaces. These two reflected rays interfere.</p>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Film boundaries -->
+                            <rect x="50" y="60" width="300" height="70" fill="rgba(78,205,196,0.08)" stroke="#4ecdc4"
+                                stroke-width="1.5" />
+                            <text x="200" y="99" fill="#4ecdc4" font-size="12" text-anchor="middle"
+                                font-family="Nunito">Thin Film (μ, thickness t)</text>
+                            <text x="200" y="55" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Air (μ = 1)</text>
+                            <text x="200" y="148" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Air or Glass</text>
+                            <!-- Ray 1 incident & reflected at top -->
+                            <line x1="130" y1="20" x2="160" y2="60" stroke="#f7c948" stroke-width="2" />
+                            <line x1="160" y1="60" x2="130" y2="20" stroke="#ff6b6b" stroke-width="2"
+                                stroke-dasharray="5,3" />
+                            <!-- correction for phase -->
+                            <text x="95" y="50" fill="#ff6b6b" font-size="9" font-family="Nunito">Ray 1</text>
+                            <text x="95" y="62" fill="#ff6b6b" font-size="9" font-family="Nunito">(phase shift
+                                λ/2)</text>
+                            <!-- Ray 2 refracts, reflects at bottom -->
+                            <line x1="160" y1="60" x2="200" y2="130" stroke="#f7c948" stroke-width="2" />
+                            <line x1="200" y1="130" x2="240" y2="60" stroke="#f7c948" stroke-width="2" />
+                            <line x1="240" y1="60" x2="270" y2="20" stroke="#7c6df0" stroke-width="2"
+                                stroke-dasharray="5,3" />
+                            <text x="270" y="50" fill="#7c6df0" font-size="9" font-family="Nunito">Ray 2</text>
+                            <text x="270" y="62" fill="#7c6df0" font-size="9" font-family="Nunito">(no phase
+                                shift)</text>
+                            <!-- thickness label -->
+                            <line x1="350" y1="60" x2="350" y2="130" stroke="#8888a0" stroke-width="1" />
+                            <text x="370" y="99" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">t</text>
+                        </svg>
+                        <div class="diagram-caption">Ray 1 reflects at air-film boundary (denser medium) → gets phase
+                            shift of λ/2. Ray 2 reflects at film-air boundary (rarer medium) → no phase shift. Net extra
+                            optical path = 2μt cos r.</div>
+                    </div>
+
+                    <h3>Path Difference Between the Two Reflected Rays</h3>
+                    <div class="eq-box">
+                        True optical path difference = 2μt cos r − λ/2
+                    </div>
+                    <p>Where: μ = refractive index of film, t = thickness, r = angle of refraction</p>
+
+                    <h3>Conditions for Reflected Light</h3>
+                    <div class="two-col">
+                        <div class="f-card" style="border-left:3px solid var(--accent5);">
+                            <div class="f-name" style="color:var(--accent5);">BRIGHTNESS (Constructive)</div>
+                            <div class="f-eq">2μt cos r = (2m−1)λ/2</div>
+                            <div class="f-note">m = 1, 2, 3, ... OR equivalently: 2μt cos r = (m + 1/2)λ</div>
+                        </div>
+                        <div class="f-card" style="border-left:3px solid var(--most);">
+                            <div class="f-name" style="color:var(--most);">DARKNESS (Destructive)</div>
+                            <div class="f-eq">2μt cos r = mλ</div>
+                            <div class="f-note">m = 0, 1, 2, 3, ...</div>
+                        </div>
+                    </div>
+
+                    <div class="note-box">The λ/2 correction comes because Ray 1 reflects from a rarer→denser boundary
+                        (air→film) and suffers a phase change of π (equivalent to path difference of λ/2). Ray 2
+                        reflects at film→air (denser→rarer), so no phase change.</div>
+                </div>
+            </div>
+
+            <!-- Newton's Rings -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Newton's Rings — Theory, Why Circular, Radius Formula</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>Newton's rings are formed when a plano-convex lens of large radius of curvature R is placed on a
+                        flat glass plate. An air film of gradually increasing thickness is formed.</p>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glass plate -->
+                            <rect x="50" y="140" width="300" height="15" fill="rgba(78,205,196,0.1)" stroke="#4ecdc4"
+                                stroke-width="1.5" />
+                            <!-- Plano-convex lens (arc) -->
+                            <path d="M 80,140 Q 200,40 320,140" fill="rgba(78,205,196,0.08)" stroke="#4ecdc4"
+                                stroke-width="2" />
+                            <!-- Contact point -->
+                            <circle cx="200" cy="140" r="3" fill="#f7c948" />
+                            <text x="200" y="160" fill="#f7c948" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Contact point</text>
+                            <!-- Air film -->
+                            <text x="290" y="135" fill="#7c6df0" font-size="10" text-anchor="end"
+                                font-family="Nunito">Air film</text>
+                            <!-- Rings above -->
+                            <text x="200" y="30" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Incident light ↓ (monochromatic)</text>
+                            <!-- R label -->
+                            <line x1="200" y1="40" x2="200" y2="140" stroke="#8888a0" stroke-width="1"
+                                stroke-dasharray="3,2" />
+                            <text x="210" y="90" fill="#8888a0" font-size="10" font-family="Nunito">R</text>
+                            <!-- r label -->
+                            <line x1="200" y1="140" x2="280" y2="140" stroke="#ff6b6b" stroke-width="1" />
+                            <text x="240" y="153" fill="#ff6b6b" font-size="10" text-anchor="middle"
+                                font-family="Nunito">rₙ (ring radius)</text>
+                        </svg>
+                        <div class="diagram-caption">The air film thickness t increases from zero at the center outward.
+                            Each ring is a locus of points of equal film thickness.</div>
+                    </div>
+
+                    <h3>Why are Newton's Rings Circular?</h3>
+                    <p>Each fringe is the locus of points of equal air-film thickness. Since the plano-convex lens is
+                        symmetric about the contact point, all points of equal thickness lie on a circle centered at the
+                        contact point. Hence the fringes are <strong>circular and concentric</strong>.</p>
+
+                    <h3>Derivation of Ring Radius</h3>
+                    <p>Using the geometric property of intersecting chords (from a circle of radius R):</p>
+                    <div class="eq-box">r² = t(2R − t) ≈ 2Rt (since t &lt;&lt; R)</div>
+                    <p>So: t = r²/(2R)</p>
+                    <p>Substituting into the darkness condition 2t = mλ (for air film, μ=1, normal incidence):</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Radius of nth DARK ring</span>
+                        <div class="eq-main">rₙ² = nλR &nbsp; OR &nbsp; Dₙ = 2√(nλR)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Radius of nth BRIGHT ring</span>
+                        <div class="eq-main">rₙ² = (2n−1)λR/2 &nbsp; OR &nbsp; Dₙ = √(2(2n−1)λR)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Most useful formula for finding R (from exam)</span>
+                        <div class="eq-main">λ = (Dₘ² − Dₙ²) / (4R(m−n))</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Newton's rings experiment: D₁₅ = 0.590 cm, D₅ = 0.336 cm, R = 100 cm. Find
+                            λ.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>λ = (D₁₅² − D₅²) / [4R(15 − 5)]</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>λ = (0.590² − 0.336²) / (4 × 100 × 10)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>λ = (0.3481 − 0.1129) / 4000 = 0.2352 / 4000</div>
+                            </div>
+                            <div class="solved-ans">λ = 5.88 × 10⁻⁵ cm = 5880 Å (sodium light! ✓)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biprism -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Biprism — Finding Distance Between Coherent Sources</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>A biprism creates two virtual coherent sources from a single slit. It is used to find the
+                        wavelength of light or the distance between virtual sources.</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Fringe width in biprism experiment</span>
+                        <div class="eq-main">β = λD / d</div>
+                    </div>
+                    <p>Where β = fringe width, λ = wavelength, D = distance from source to eyepiece, d = distance
+                        between virtual sources</p>
+
+                    <div class="solved">
+                        <div class="solved-q">Biprism: slit-biprism = 5 cm, λ = 5800 Å, fringe width = 9.424×10⁻² cm, D
+                            (total) = 80 cm. Find d.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>β = λD/d → d = λD/β</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>d = (5800×10⁻⁸ cm × 80 cm) / (9.424×10⁻² cm)</div>
+                            </div>
+                            <div class="solved-ans">d ≈ 0.0492 cm ≈ 0.05 cm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ DIFFRACTION ══════════════════════════ -->
+    <section class="section" id="diffraction">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(81,207,102,0.15);">🔬</div>
+                <div>
+                    <div class="sec-title">Diffraction</div>
+                    <div class="sec-subtitle"><span class="badge-imp">★ IMPORTANT</span> — Q6 in Final Exam</div>
+                </div>
+            </div>
+
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">What is Diffraction? Types — Fresnel vs Fraunhofer</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Diffraction:</div>
+                        <p>The bending of light waves around the edges of an obstacle or through a small opening is
+                            called diffraction. It is observed when the slit width d is comparable to or smaller than
+                            the wavelength λ.</p>
+                    </div>
+
+                    <table class="comp-table">
+                        <tr>
+                            <th>Feature</th>
+                            <th>Fresnel Diffraction</th>
+                            <th>Fraunhofer Diffraction</th>
+                        </tr>
+                        <tr>
+                            <td>Source & Screen</td>
+                            <td>At finite distance from obstacle</td>
+                            <td>At infinite distance (parallel rays)</td>
+                        </tr>
+                        <tr>
+                            <td>Lenses needed?</td>
+                            <td>No</td>
+                            <td>Yes — one to collimate, one to focus</td>
+                        </tr>
+                        <tr>
+                            <td>Analysis</td>
+                            <td>Experimentally simple, mathematically complex</td>
+                            <td>Mathematically simpler</td>
+                        </tr>
+                        <tr>
+                            <td>Practical use</td>
+                            <td>Diffraction from nearby objects</td>
+                            <td>Standard lab diffraction patterns</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Single Slit -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Single Slit Diffraction — Conditions for Minima & Maxima</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>For Fraunhofer single slit diffraction with slit width a:</p>
+
+                    <div class="eq-box">
+                        <span class="eq-label">Condition for ALL MINIMA (dark fringes)</span>
+                        <div class="eq-main">a sin θ = mλ &nbsp;&nbsp; (m = ±1, ±2, ±3, ...)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Condition for SECONDARY MAXIMA (bright fringes)</span>
+                        <div class="eq-main">a sin θ = (2m+1)λ/2 &nbsp;&nbsp; (m = ±1, ±2, ...)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Intensity at angle θ</span>
+                        <div class="eq-main">I(θ) = Iₘ [sin(α)/α]² &nbsp;&nbsp; where α = (π a sin θ)/λ</div>
+                    </div>
+
+                    <h3>Width of Central Maximum</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Half-width of central max (to first minimum)</span>
+                        y₁ = λD/a (where D = slit-to-screen distance)
+                    </div>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
+                            <text x="250" y="18" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Single Slit Diffraction Pattern</text>
+                            <!-- Axes -->
+                            <line x1="30" y1="100" x2="480" y2="100" stroke="#33334a" stroke-width="1" />
+                            <line x1="250" y1="20" x2="250" y2="165" stroke="#33334a" stroke-width="1"
+                                stroke-dasharray="3,2" />
+                            <!-- Central max (tallest) -->
+                            <path d="M 130,100 Q 190,100 210,38 Q 230,18 250,18 Q 270,18 290,38 Q 310,100 370,100"
+                                fill="rgba(124,109,240,0.2)" stroke="#7c6df0" stroke-width="2" />
+                            <!-- 1st secondary max left -->
+                            <path d="M 70,100 Q 85,100 95,80 Q 100,72 110,80 Q 120,100 130,100"
+                                fill="rgba(78,205,196,0.15)" stroke="#4ecdc4" stroke-width="1.5" />
+                            <!-- 1st secondary max right -->
+                            <path d="M 370,100 Q 380,100 390,80 Q 395,72 405,80 Q 415,100 430,100"
+                                fill="rgba(78,205,196,0.15)" stroke="#4ecdc4" stroke-width="1.5" />
+                            <!-- Labels -->
+                            <text x="250" y="13" fill="#7c6df0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Central max (Iₘ)</text>
+                            <text x="100" y="68" fill="#4ecdc4" font-size="9" text-anchor="middle"
+                                font-family="Nunito">1st sec.</text>
+                            <text x="100" y="79" fill="#4ecdc4" font-size="9" text-anchor="middle"
+                                font-family="Nunito">max (Iₘ/22)</text>
+                            <text x="130" y="115" fill="#ff6b6b" font-size="9" text-anchor="middle"
+                                font-family="Nunito">1st min</text>
+                            <text x="370" y="115" fill="#ff6b6b" font-size="9" text-anchor="middle"
+                                font-family="Nunito">1st min</text>
+                            <text x="250" y="172" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">←— 2y₁ = 2λD/a —→ (width of central max)</text>
+                        </svg>
+                        <div class="diagram-caption">The central maximum is brightest and widest. Secondary maxima are
+                            much weaker (about 1/22 of central max intensity for 1st secondary).</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Screen is 2m from lens. Slit width = 0.2 mm, 1st minima at 5mm from
+                            center. Find λ.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>For 1st minimum: a sin θ = λ. For small angle: sin θ ≈ tan θ = y/D</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>λ = ay/D = (0.2×10⁻³ m)(5×10⁻³ m) / (2 m)</div>
+                            </div>
+                            <div class="solved-ans">λ = 5 × 10⁻⁷ m = 5000 Å</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grating -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Plane Diffraction Grating & Dispersive Power</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>A diffraction grating consists of a very large number (thousands) of narrow, parallel, equally
+                        spaced slits.</p>
+
+                    <div class="def-box">
+                        <div class="def-term">Grating Element:</div>
+                        <p>d = a + b, where a = slit width and b = opaque width. If there are N lines per cm, then d =
+                            1/N cm.</p>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-label">Grating Equation (Principal maxima condition)</span>
+                        <div class="eq-main">(a + b) sin θ = nλ &nbsp;&nbsp; i.e., d sin θ = nλ</div>
+                    </div>
+                    <p>where n = 0, 1, 2, ... (order of diffraction)</p>
+
+                    <h3>★★ Dispersive Power of Grating — Derivation</h3>
+                    <p>Dispersive power = dθ/dλ (rate of change of diffraction angle with wavelength).</p>
+                    <div class="solved">
+                        <div class="solved-q">Derive the expression for dispersive power of a grating</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Grating equation: (a+b) sin θ = nλ</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Differentiate both sides w.r.t. λ: (a+b) cos θ (dθ/dλ) = n</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Therefore: dθ/dλ = n / [(a+b) cos θ]</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>Since n = (a+b) sin θ / λ: dθ/dλ = sin θ / (λ cos θ) = tan θ / λ</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">5</div>
+                                <div>Alternatively, using cos θ = √[1 − sin²θ] = √[1 − (nλ/(a+b))²]:</div>
+                            </div>
+                            <div class="solved-ans">dθ/dλ = n / [(a+b) cos θ] = 1 / √[(a+b/n)² − λ²]</div>
+                        </div>
+                    </div>
+                    <div class="note-box">Dispersive power increases with: higher order n, larger grating element (a+b),
+                        and larger angle θ (cos θ → 0). At θ = 0 (central), dispersive power is minimum.</div>
+
+                    <div class="solved">
+                        <div class="solved-q">Quiz 2A: Convex lens f=20cm, slit width=0.6mm, λ=6000Å. Find separation
+                            between 2nd minima on either side.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>For 2nd minimum: a sin θ = 2λ → sin θ = 2λ/a = 2×6000×10⁻¹⁰/(0.6×10⁻³) = 2×10⁻³
+                                </div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Position: y = f × tan θ ≈ f × sin θ (small angle) = 0.20m × 2×10⁻³</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>y = 4×10⁻⁴ m on each side. Separation = 2y</div>
+                            </div>
+                            <div class="solved-ans">Separation = 2 × 4×10⁻⁴ = 8×10⁻⁴ m = 0.8 mm</div>
+                        </div>
+                    </div>
+
+                    <h3>Bragg's Law (X-ray Diffraction)</h3>
+                    <p>When X-rays fall on a crystal, they reflect from parallel planes of atoms. Constructive
+                        interference occurs when:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Bragg's Law</span>
+                        <div class="eq-main">2d sin θ = nλ</div>
+                    </div>
+                    <p>where d = inter-planar spacing, θ = glancing angle (NOT the angle from normal — it is measured
+                        from the crystal plane)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ POLARIZATION ══════════════════════════ -->
+    <section class="section" id="polarization">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(124,109,240,0.15);">🔄</div>
+                <div>
+                    <div class="sec-title">Polarization of Light</div>
+                    <div class="sec-subtitle"><span class="badge-imp">★ IMPORTANT</span> — Q5 in Final Exam</div>
+                </div>
+            </div>
+
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">Polarization — Concept, Types</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Polarization:</div>
+                        <p>Ordinary (unpolarized) light has electric field vibrations in all planes perpendicular to its
+                            direction of travel. When light is restricted to vibrate in only one plane, it is called
+                            plane-polarized light. This process is called polarization.</p>
+                    </div>
+                    <p>Light is a transverse electromagnetic wave. The electric field oscillates perpendicular to the
+                        direction of propagation. Polarization is only possible for transverse waves (not longitudinal
+                        like sound).</p>
+
+                    <h3>Methods of Polarization</h3>
+                    <ul>
+                        <li>By polarizing sheet (polaroid)</li>
+                        <li>By reflection (Brewster's law)</li>
+                        <li>By double refraction (birefringence — calcite crystal)</li>
+                        <li>By scattering</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Brewster's Law -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Brewster's Law — Derivation & Explanation</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When unpolarized light falls on a glass surface at a particular angle called the
+                        <strong>polarizing angle (i_B)</strong>, the reflected light is completely plane polarized.</p>
+
+                    <div class="eq-box">
+                        <span class="eq-label">Brewster's Law</span>
+                        <div class="eq-main">μ = tan i_B</div>
+                    </div>
+
+                    <h3>Derivation / Proof</h3>
+                    <div class="solved">
+                        <div class="solved-q">Show that at Brewster's angle, reflected and refracted rays are
+                            perpendicular</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Brewster's Law: μ = tan i_B = sin i_B / cos i_B</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Snell's Law: μ = sin i_B / sin r</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Comparing: cos i_B = sin r = cos(90° − r)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>∴ i_B = 90° − r → i_B + r = 90°</div>
+                            </div>
+                            <div class="solved-ans">At Brewster's angle, the reflected ray and refracted ray are
+                                perpendicular to each other (angle between them = 90°)</div>
+                        </div>
+                    </div>
+                    <div class="note-box">For glass with μ = 1.51, the Brewster angle = arctan(1.51) ≈ 56.5°. This is
+                        the same as the angle used in Q1c of the Final Exam!</div>
+                </div>
+            </div>
+
+            <!-- Malus's Law -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Malus's Law & Nicol Prism</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <h3>Malus's Law</h3>
+                    <p>When plane-polarized light of intensity I₀ passes through an analyzer (polaroid), the transmitted
+                        intensity I is:</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Malus's Law</span>
+                        <div class="eq-main">I = I₀ cos²θ</div>
+                    </div>
+                    <p>where θ = angle between the plane of polarization of the incident light and the transmission axis
+                        of the analyzer.</p>
+                    <ul>
+                        <li>θ = 0° → I = I₀ (maximum, parallel polaroids)</li>
+                        <li>θ = 90° → I = 0 (extinction, crossed polaroids)</li>
+                    </ul>
+
+                    <h3>Nicol Prism</h3>
+                    <p>A Nicol prism is made of calcite crystal cut in a special way and cemented with Canada balsam. It
+                        works because light undergoes double refraction in calcite:</p>
+                    <ul>
+                        <li>The ordinary ray (O-ray) is totally internally reflected at the Canada balsam layer and
+                            removed</li>
+                        <li>Only the extraordinary ray (E-ray) passes through — this is plane-polarized</li>
+                        <li>Two Nicol prisms: first = polarizer, second = analyzer</li>
+                        <li>When the two are parallel: maximum transmitted intensity</li>
+                        <li>When the two are crossed (90° to each other): zero transmitted intensity (dark field)</li>
+                    </ul>
+                    <div class="exam-tip">In Q5 (coherent sources), the sketch of a method to produce coherent sources
+                        is commonly asked. Draw Young's double slit OR biprism setup with labels: source, slit/biprism,
+                        virtual sources S₁ & S₂, screen, and interference pattern.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ MAGNETISM ══════════════════════════ -->
+    <section class="section" id="magnetism">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(255,107,107,0.15);">🧲</div>
+                <div>
+                    <div class="sec-title">Magnetism</div>
+                    <div class="sec-subtitle"><span class="badge-most">★★ MOST IMPORTANT</span> — Q1 in Final Exam, Quiz
+                        1A</div>
+                </div>
+            </div>
+
+            <!-- Rectangular loop as magnetic dipole -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Rectangular Loop Carrying Current Acts as a Magnetic Dipole</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>This is <strong>directly asked in Q1a of Final and Q1 of Quiz 1A</strong>. Learn the explanation
+                        thoroughly.</p>
+
+                    <div class="def-box">
+                        <div class="def-term">Magnetic Dipole:</div>
+                        <p>A system with two poles of equal strength and opposite polarity separated by a small distance
+                            is called a magnetic dipole, characterized by its magnetic dipole moment μ.</p>
+                    </div>
+
+                    <h3>Explanation</h3>
+                    <p>A current-carrying rectangular loop behaves like a bar magnet (magnetic dipole) because:</p>
+                    <ul>
+                        <li>Using the right-hand rule or ampere's swimming rule, one face of the loop becomes North pole
+                            (field lines emerge outward) and the other becomes South pole (field lines enter inward)
+                        </li>
+                        <li>The magnetic field pattern around the loop is identical to that of a bar magnet/magnetic
+                            dipole</li>
+                        <li>The loop experiences a torque in an external magnetic field, just like a dipole</li>
+                        <li>The <strong>magnetic dipole moment</strong> of the loop: μ = NiA (N=turns, i=current,
+                            A=area)</li>
+                    </ul>
+
+                    <div class="diagram-wrap">
+                        <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Rectangular loop -->
+                            <rect x="140" y="55" width="120" height="70" fill="none" stroke="#7c6df0"
+                                stroke-width="2.5" />
+                            <!-- Current direction arrows -->
+                            <polygon points="200,55 207,65 193,65" fill="#7c6df0" />
+                            <text x="215" y="52" fill="#7c6df0" font-size="10" font-family="Nunito">i</text>
+                            <!-- Field lines out of front face -->
+                            <ellipse cx="200" cy="90" rx="15" ry="10" fill="none" stroke="#4ecdc4" stroke-width="1"
+                                stroke-dasharray="4,2" />
+                            <text x="200" y="93" fill="#4ecdc4" font-size="10" text-anchor="middle"
+                                font-family="Nunito">●</text>
+                            <text x="200" y="108" fill="#4ecdc4" font-size="9" text-anchor="middle"
+                                font-family="Nunito">N</text>
+                            <!-- Back face -->
+                            <text x="80" y="93" fill="#ff6b6b" font-size="10" text-anchor="middle"
+                                font-family="Nunito">×</text>
+                            <text x="80" y="108" fill="#ff6b6b" font-size="9" text-anchor="middle"
+                                font-family="Nunito">S</text>
+                            <!-- Magnetic moment vector -->
+                            <line x1="200" y1="90" x2="200" y2="30" stroke="#f7c948" stroke-width="2"
+                                marker-end="url(#arr)" />
+                            <defs>
+                                <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                                    <path d="M0,0 L0,6 L8,3 z" fill="#f7c948" />
+                                </marker>
+                            </defs>
+                            <text x="212" y="40" fill="#f7c948" font-size="11" font-family="Nunito">μ = NiA</text>
+                            <!-- Labels -->
+                            <text x="200" y="170" fill="#8888a0" font-size="10" text-anchor="middle"
+                                font-family="Nunito">Current-carrying loop acts as a bar magnet with N and S
+                                poles</text>
+                        </svg>
+                        <div class="diagram-caption">The face from which magnetic field lines emerge = North pole. The
+                            face into which field lines enter = South pole. The magnetic dipole moment μ = NiA,
+                            direction perpendicular to the loop plane by right-hand rule.</div>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-label">Magnetic Dipole Moment of a Current Loop</span>
+                        <div class="eq-main">μ = NiA &nbsp; (N = turns, i = current, A = area)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Torque on loop in magnetic field B</span>
+                        <div class="eq-main">τ = μ × B = NiAB sin φ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ampere's Law -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Ampere's Law — Statement, Expression for B at distance x from Circular
+                        Loop</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Ampere's Law:</div>
+                        <p>The line integral of the magnetic field B around any closed loop equals μ₀ times the total
+                            current enclosed by that loop.</p>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Ampere's Law (Mathematical Statement)</span>
+                        <div class="eq-main">∮ B · dl = μ₀ i_enclosed</div>
+                    </div>
+
+                    <h3>★★ Magnetic Field at Distance x from Center of Circular Current Loop</h3>
+                    <p>For a circular loop of radius R carrying current i, the magnetic field at point P on the axis at
+                        perpendicular distance x from the center:</p>
+                    <div class="solved">
+                        <div class="solved-q">Establish expression for B at point P, perpendicular distance x from
+                            center of circular current loop</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Consider a small element dl of the loop. By Biot-Savart Law: dB = (μ₀/4π)(i dl/r²)
+                                    where r = √(R²+x²)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Each element dl is perpendicular to r (since the loop is circular). So dB = μ₀i dl
+                                    / (4π(R²+x²))</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>By symmetry, the components of dB perpendicular to the axis cancel out. Only the
+                                    axial components add up.</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>Axial component of dB = dB sin α = dB × R/√(R²+x²)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">5</div>
+                                <div>Total B = ∮ dB sin α = [μ₀i/(4π(R²+x²))] × (R/√(R²+x²)) × 2πR</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Magnetic field on axis of circular loop</span>
+                        <div class="eq-main">B = μ₀iR² / [2(R² + x²)^(3/2)]</div>
+                    </div>
+                    <p>At center (x = 0): <strong>B = μ₀i / 2R</strong></p>
+                    <p>At x >> R (far away): B ≈ μ₀iR² / 2x³ = μ₀μ / 2πx³ (dipole field)</p>
+                </div>
+            </div>
+
+            <!-- Biot-Savart Law -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Biot-Savart Law — Statement & Deduce Ampere's Law</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Biot-Savart Law:</div>
+                        <p>The magnetic field dB at a point P due to a small current element i dl is given by:</p>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Biot-Savart Law</span>
+                        <div class="eq-main">dB = (μ₀/4π) × (i dl × r̂) / r²</div>
+                    </div>
+                    <p>In magnitude: dB = (μ₀/4π)(i dl sin θ / r²)</p>
+                    <p>where θ = angle between current direction and line r from element to field point.</p>
+
+                    <h3>Deriving Ampere's Law from Biot-Savart Law</h3>
+                    <p>For an infinite long straight wire carrying current i, using Biot-Savart: B = μ₀i/(2πr)</p>
+                    <p>Integrating B around a circular path of radius r:</p>
+                    <div class="eq-box">∮ B · dl = B × 2πr = [μ₀i/(2πr)] × 2πr = μ₀i</div>
+                    <div class="eq-box">∴ ∮ B · dl = μ₀i_enclosed &nbsp;&nbsp; ← This is Ampere's Law ✓</div>
+
+                    <h3>Force on Current-Carrying Wire in Magnetic Field</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Force on wire (Quiz 1A Q3)</span>
+                        <div class="eq-main">F = iLB sin θ</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Quiz 1A: Wire L=1.80m, i=13.0A, angle=35.0°, B=1.5T. Find magnetic force.
+                        </div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>F = iLB sin θ = 13.0 × 1.80 × 1.5 × sin(35.0°)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>F = 13.0 × 1.80 × 1.5 × 0.5736</div>
+                            </div>
+                            <div class="solved-ans">F ≈ 20.1 N</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circular motion of charged particle -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Circular Motion of Charged Particle in Magnetic Field — Time Period &
+                        Cyclotron Frequency</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When a charged particle moves perpendicular to a uniform magnetic field, it moves in a circle.
+                        The magnetic force provides the centripetal force.</p>
+
+                    <h3>Derivation</h3>
+                    <div class="solved">
+                        <div class="solved-q">Construct expression for time period of circular motion of a charged
+                            particle in perpendicular magnetic field</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Magnetic force = centripetal force: qvB = mv²/r</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Orbit radius: r = mv/(qB)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Period: T = circumference/speed = 2πr/v = 2π(mv/qB)/v</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Time Period (independent of velocity!)</span>
+                        <div class="eq-main">T = 2πm / (qB)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Cyclotron Frequency</span>
+                        <div class="eq-main">f_c = 1/T = qB / (2πm)</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Orbital Radius</span>
+                        <div class="eq-main">r = mv / (qB)</div>
+                    </div>
+                    <div class="note-box">The period T and cyclotron frequency f_c are INDEPENDENT of the particle's
+                        speed v and radius r. This is the key principle behind the cyclotron particle accelerator.</div>
+
+                    <div class="solved">
+                        <div class="solved-q">Final Exam Q1c: Electron KE=22.5eV, B=4.55×10⁻⁴ T, angle=65.5°. Find orbit
+                            radius and cyclotron frequency.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>KE = 22.5 eV = 22.5 × 1.6×10⁻¹⁹ = 3.6×10⁻¹⁸ J. KE = ½mv² → v = √(2KE/m) =
+                                    √(2×3.6×10⁻¹⁸/9.11×10⁻³¹) ≈ 2.81×10⁶ m/s</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Component of v perpendicular to B: v⊥ = v sin(65.5°) = 2.81×10⁶ × 0.9100 ≈
+                                    2.557×10⁶ m/s</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>r = mv⊥/(eB) = (9.11×10⁻³¹ × 2.557×10⁶) / (1.6×10⁻¹⁹ × 4.55×10⁻⁴)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>f_c = eB/(2πm) = (1.6×10⁻¹⁹ × 4.55×10⁻⁴)/(2π × 9.11×10⁻³¹)</div>
+                            </div>
+                            <div class="solved-ans">r ≈ 3.18 cm; f_c ≈ 1.27×10⁷ Hz</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hall Effect -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-normal"></div>
+                    <div class="topic-title">Hall Effect & Lorentz Force</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <h3>Lorentz Force</h3>
+                    <div class="eq-box">F = q(E + v × B)</div>
+                    <p>The total force on a charged particle in both electric (E) and magnetic (B) fields.</p>
+
+                    <h3>Hall Effect</h3>
+                    <p>When a magnetic field is applied perpendicular to a current-carrying conductor, a voltage (Hall
+                        voltage) develops across the conductor perpendicular to both the current and the magnetic field.
+                    </p>
+                    <ul>
+                        <li>Used to determine the sign of charge carriers (electrons vs holes)</li>
+                        <li>Used to measure carrier concentration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ ELECTROMAGNETISM ══════════════════════════ -->
+    <section class="section" id="emag">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(247,201,72,0.15);">⚡</div>
+                <div>
+                    <div class="sec-title">Electromagnetism</div>
+                    <div class="sec-subtitle"><span class="badge-most">★★ MOST IMPORTANT</span> — Midterm Q1, Q2. Covers
+                        Faraday, Inductance, RL circuits</div>
+                </div>
+            </div>
+
+            <!-- Faraday's Law -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Faraday's Law of Electromagnetic Induction</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Faraday's Law:</div>
+                        <p>The induced emf in a circuit is equal to the negative rate of change of magnetic flux through
+                            the circuit.</p>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Faraday's Law</span>
+                        <div class="eq-main">ε = −dΦ_B/dt</div>
+                    </div>
+                    <p>For a coil of N turns (tightly wound so same flux through all):</p>
+                    <div class="eq-box">
+                        <span class="eq-label">For N-turn coil</span>
+                        <div class="eq-main">ε = −N(dΦ_B/dt)</div>
+                    </div>
+
+                    <h3>Key Observations</h3>
+                    <ul>
+                        <li>A current appears only when there is relative motion between the loop and the magnet</li>
+                        <li>Faster motion → greater induced emf (and current)</li>
+                        <li>Moving N pole toward loop → one direction of current; moving N pole away → opposite
+                            direction</li>
+                        <li>The negative sign reflects Lenz's Law: the induced emf opposes the change causing it</li>
+                    </ul>
+
+                    <h3>Magnetic Flux</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Magnetic Flux</span>
+                        <div class="eq-main">Φ_B = B · A = BA cos θ</div>
+                    </div>
+                    <p>SI unit: Weber (Wb) = T·m²</p>
+                </div>
+            </div>
+
+            <!-- Inductance -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Inductance — Solenoid Inductance Per Unit Length (Derivation)</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Inductance (L):</div>
+                        <p>The property of a coil (inductor) that opposes any change in the current through it. It is
+                            defined by: L = NΦ_B / i</p>
+                    </div>
+
+                    <h3>★★ Derivation: Inductance Per Unit Length of Solenoid</h3>
+                    <div class="solved">
+                        <div class="solved-q">Construct expression for inductance per unit length near the center of a
+                            long solenoid</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>For a solenoid: B = μ₀ni (where n = number of turns per unit length, i = current)
+                                </div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Magnetic flux through one turn: Φ₁ = B × A = μ₀ni × A</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Total flux linkage for length l (containing nl turns): NΦ = nl × μ₀niA = μ₀n²iAl
+                                </div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>Inductance: L = NΦ/i = μ₀n²Al</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Inductance per unit length of solenoid</span>
+                        <div class="eq-main">L/l = μ₀n²A</div>
+                    </div>
+                    <p>where n = turns per unit length, A = cross-sectional area</p>
+
+                    <h3>Self-Inductance & Self-Induced EMF</h3>
+                    <div class="eq-box">ε_L = −L(di/dt)</div>
+                    <p>When current in a coil changes, it induces an emf in itself that opposes the change.</p>
+                </div>
+            </div>
+
+            <!-- RL Circuit -->
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ RL Circuit — Current Rise, Time Constant, Ratio of EMFs</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <p>When a battery ε is connected to an RL circuit (inductor L in series with resistor R), the
+                        current doesn't rise instantly — the inductor opposes the change.</p>
+
+                    <h3>Differential Equation (Loop Rule)</h3>
+                    <div class="eq-box">ε − iR − L(di/dt) = 0</div>
+
+                    <h3>Solution — Current as Function of Time</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Current growth in RL circuit</span>
+                        <div class="eq-main">i(t) = (ε/R)(1 − e^(−t/τ_L))</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Inductive Time Constant</span>
+                        <div class="eq-main">τ_L = L/R</div>
+                    </div>
+
+                    <h3>Ratio of Inductor's EMF to Battery EMF</h3>
+                    <p>The self-induced emf of the inductor: ε_L = L(di/dt)</p>
+                    <p>di/dt = (ε/L)e^(−t/τ_L)</p>
+                    <p>So: ε_L = ε × e^(−t/τ_L)</p>
+                    <div class="eq-box">
+                        <span class="eq-label">Ratio (directly asked in Midterm Q3b)</span>
+                        <div class="eq-main">ε_L / ε = e^(−t/τ_L) = e^(−Rt/L)</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Midterm: L=6.0H, R=1.20kΩ, ε=14.0V battery. Find ratio of induced emf to
+                            battery emf at t=5s.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>τ_L = L/R = 6.0 / 1200 = 5×10⁻³ s</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>Ratio = e^(−t/τ_L) = e^(−5/0.005) = e^(−1000)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>This is essentially 0 (the current has long reached equilibrium, so the inductor's
+                                    back-emf is negligible)</div>
+                            </div>
+                            <div class="solved-ans">Ratio ≈ 0 (at t = 5s, the circuit is well past steady state; current
+                                = ε/R = 14/1200 ≈ 11.7 mA)</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-tip">Common numerical: "How long to reach 80% of equilibrium value?" — Solve: 0.80
+                        = 1 − e^(−t/τ) → e^(−t/τ) = 0.20 → t = −τ ln(0.20) = τ × 1.609</div>
+                </div>
+            </div>
+
+            <!-- Solenoid energy -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Energy Stored in Magnetic Field of Inductor</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="eq-box">
+                        <span class="eq-label">Energy stored in inductor</span>
+                        <div class="eq-main">U_B = (1/2)Li²</div>
+                    </div>
+                    <div class="eq-box">
+                        <span class="eq-label">Energy density (energy per unit volume in solenoid)</span>
+                        <div class="eq-main">u_B = B² / (2μ₀)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ SEMICONDUCTOR ══════════════════════════ -->
+    <section class="section" id="semiconductor">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(81,207,102,0.15);">💻</div>
+                <div>
+                    <div class="sec-title">Semiconductor Physics</div>
+                    <div class="sec-subtitle"><span class="badge-imp">★ IMPORTANT</span> — Midterm Q2, Q3</div>
+                </div>
+            </div>
+
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-imp"></div>
+                    <div class="topic-title">★ Electron-Hole Pair & Band Theory of Solids</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <h3>Band Theory</h3>
+                    <p>In a solid, energy levels of atoms split into bands:</p>
+                    <ul>
+                        <li><strong>Valence Band:</strong> Highest fully filled band (electrons bound to atoms)</li>
+                        <li><strong>Conduction Band:</strong> Higher band where electrons can flow freely</li>
+                        <li><strong>Band Gap (Eg):</strong> The forbidden energy gap between valence and conduction
+                            bands</li>
+                    </ul>
+
+                    <h3>Electron-Hole Pair</h3>
+                    <p>When a valence electron absorbs enough thermal energy, it jumps to the conduction band, leaving
+                        behind a "hole" (positive vacancy) in the valence band. This electron-hole pair is called an
+                        <strong>intrinsic charge carrier pair</strong>.</p>
+                    <ul>
+                        <li>The electron conducts as a negative charge carrier in the conduction band</li>
+                        <li>The hole conducts as a positive charge carrier in the valence band (neighboring electrons
+                            fill it sequentially)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card open">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Fermi Energy & Conduction Band Gap — Numerical</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="def-box">
+                        <div class="def-term">Fermi Level (E_F):</div>
+                        <p>The Fermi level is the energy level at which the probability of finding an electron is
+                            exactly 50% at thermal equilibrium. For an intrinsic semiconductor, it lies roughly in the
+                            middle of the band gap.</p>
+                    </div>
+
+                    <h3>Intrinsic Fermi Level</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Intrinsic Fermi Energy (measured from top of valence band)</span>
+                        <div class="eq-main">E_Fi = E_g/2 + (3/4)kT ln(m_v/m_c)</div>
+                    </div>
+                    <p>Simplified (if Nc ≈ Nv): E_Fi ≈ E_g/2 (midgap)</p>
+
+                    <div class="eq-box">
+                        <span class="eq-label">Exact expression with effective density of states</span>
+                        <div class="eq-main">E_Fi = E_g/2 + (kT/2) ln(N_v/N_c)</div>
+                    </div>
+
+                    <div class="solved">
+                        <div class="solved-q">Midterm Q3a: Nc = 1.5×10¹⁹ cm⁻³, Nv = 1.3×10¹⁹ cm⁻³, Eg = 1.43 eV, T =
+                            300K. Find intrinsic Fermi level.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>kT at 300K = 0.026 eV</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>E_Fi = Eg/2 + (kT/2) ln(Nv/Nc) = 1.43/2 + (0.026/2) ln(1.3/1.5)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>E_Fi = 0.715 + 0.013 × ln(0.867) = 0.715 + 0.013 × (−0.1431)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>E_Fi = 0.715 − 0.00186</div>
+                            </div>
+                            <div class="solved-ans">E_Fi ≈ 0.713 eV above the valence band (just slightly below midgap)
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Conductivity of Intrinsic Semiconductor</h3>
+                    <div class="eq-box">
+                        <span class="eq-label">Intrinsic Conductivity</span>
+                        <div class="eq-main">σ = ni e (μ_e + μ_h)</div>
+                    </div>
+                    <p>Where ni = intrinsic carrier density, e = electron charge, μ_e = electron mobility, μ_h = hole
+                        mobility</p>
+                </div>
+            </div>
+
+            <!-- RL circuit for solenoid -->
+            <div class="topic-card">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">★★ Midterm Q3b — Solenoid RL Circuit Ratio (Solved)</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <div class="solved">
+                        <div class="solved-q">Midterm Q3b: Solenoid L=6.0H, R=1.20kΩ, battery ε=14.0V connected for
+                            5sec. Find ratio of inductor's induced emf to battery emf.</div>
+                        <div class="solved-body">
+                            <div class="solved-step">
+                                <div class="step-num">1</div>
+                                <div>Time constant: τ_L = L/R = 6.0/(1200) = 5×10⁻³ s = 5 ms</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">2</div>
+                                <div>At t = 5 s: t/τ = 5/(5×10⁻³) = 1000</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">3</div>
+                                <div>Ratio = ε_L/ε = e^(−t/τ) = e^(−1000) ≈ 0 (effectively zero)</div>
+                            </div>
+                            <div class="solved-step">
+                                <div class="step-num">4</div>
+                                <div>Physical meaning: after 5 seconds (1000 time constants!), the circuit is fully in
+                                    steady state. Current = ε/R = 14/1200 ≈ 0.0117 A. Inductor acts like a short circuit
+                                    wire.</div>
+                            </div>
+                            <div class="solved-ans">Ratio ε_L/ε ≈ 0 (the inductor's emf has completely decayed)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════ FORMULA SHEET ══════════════════════════ -->
+    <section class="section" id="formulas">
+        <div class="container">
+            <div class="sec-header">
+                <div class="sec-icon" style="background:rgba(124,109,240,0.15);">📋</div>
+                <div>
+                    <div class="sec-title">Quick Formula Sheet</div>
+                    <div class="sec-subtitle">All key equations for the Final Exam — print or screenshot this</div>
+                </div>
+            </div>
+
+            <h3>Oscillations & SHM</h3>
+            <div class="formula-grid">
+                <div class="f-card">
+                    <div class="f-name">SHM Displacement</div>
+                    <div class="f-eq">x(t) = xₘ cos(ωt + φ)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">SHM Diff. Equation</div>
+                    <div class="f-eq">d²x/dt² + ω²x = 0</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Angular Frequency</div>
+                    <div class="f-eq">ω = √(k/m)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Period</div>
+                    <div class="f-eq">T = 2π√(m/k)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Total Energy (SHM)</div>
+                    <div class="f-eq">E = ½kxₘ² = ½mω²xₘ²</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Velocity from x</div>
+                    <div class="f-eq">v = ω√(xₘ² − x²)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Torsional Period</div>
+                    <div class="f-eq">T = 2π√(I/C)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Damped SHM</div>
+                    <div class="f-eq">m(d²x/dt²) + b(dx/dt) + kx = 0</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Forced Amplitude</div>
+                    <div class="f-eq">xₘ = F₀/√[(mω²−k)² + b²ω²]</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Damped frequency</div>
+                    <div class="f-eq">ω' = √(ω₀² − (b/2m)²)</div>
+                </div>
+            </div>
+
+            <h3>Waves</h3>
+            <div class="formula-grid">
+                <div class="f-card">
+                    <div class="f-name">Energy/Vol (progressive wave)</div>
+                    <div class="f-eq">E = 2π²ρn²a²</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Wave equation</div>
+                    <div class="f-eq">∂²y/∂t² = v²(∂²y/∂x²)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Wave speed</div>
+                    <div class="f-eq">v = fλ = ω/k</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Standing wave frequencies</div>
+                    <div class="f-eq">fₙ = n·v/(2L)</div>
+                </div>
+            </div>
+
+            <h3>Interference & Optics</h3>
+            <div class="formula-grid">
+                <div class="f-card">
+                    <div class="f-name">Young's bright fringes</div>
+                    <div class="f-eq">d sin θ = mλ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Fringe width</div>
+                    <div class="f-eq">β = λD/d</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Thin film — bright (reflected)</div>
+                    <div class="f-eq">2μt cos r = (2m−1)λ/2</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Thin film — dark (reflected)</div>
+                    <div class="f-eq">2μt cos r = mλ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Newton's rings — dark</div>
+                    <div class="f-eq">Dₙ² = 4nλR</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Newton's rings — λ</div>
+                    <div class="f-eq">λ = (Dₘ²−Dₙ²) / [4R(m−n)]</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Single slit — minima</div>
+                    <div class="f-eq">a sin θ = mλ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Grating equation</div>
+                    <div class="f-eq">d sin θ = nλ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Dispersive power</div>
+                    <div class="f-eq">dθ/dλ = n / [(a+b) cos θ]</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Bragg's Law</div>
+                    <div class="f-eq">2d sin θ = nλ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Brewster's Law</div>
+                    <div class="f-eq">μ = tan i_B; i_B + r = 90°</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Malus's Law</div>
+                    <div class="f-eq">I = I₀ cos²θ</div>
+                </div>
+            </div>
+
+            <h3>Magnetism & EM</h3>
+            <div class="formula-grid">
+                <div class="f-card">
+                    <div class="f-name">Biot-Savart Law</div>
+                    <div class="f-eq">dB = (μ₀/4π)(i dl sin θ)/r²</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Ampere's Law</div>
+                    <div class="f-eq">∮B·dl = μ₀ i_enc</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">B at center of loop</div>
+                    <div class="f-eq">B = μ₀i/2R</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">B on axis of loop</div>
+                    <div class="f-eq">B = μ₀iR²/[2(R²+x²)^(3/2)]</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Solenoid B</div>
+                    <div class="f-eq">B = μ₀ni</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Force on wire</div>
+                    <div class="f-eq">F = iLB sin θ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Cyclotron radius</div>
+                    <div class="f-eq">r = mv/(qB)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Cyclotron period</div>
+                    <div class="f-eq">T = 2πm/(qB)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Magnetic dipole moment</div>
+                    <div class="f-eq">μ = NiA</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Torque on loop</div>
+                    <div class="f-eq">τ = NiAB sin φ = μB sin φ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Faraday's Law</div>
+                    <div class="f-eq">ε = −N(dΦ_B/dt)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Magnetic flux</div>
+                    <div class="f-eq">Φ_B = BA cos θ</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Solenoid inductance/unit length</div>
+                    <div class="f-eq">L/l = μ₀n²A</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Self-induced emf</div>
+                    <div class="f-eq">ε_L = −L(di/dt)</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">RL current growth</div>
+                    <div class="f-eq">i(t) = (ε/R)(1 − e^(−t/τ))</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Time constant</div>
+                    <div class="f-eq">τ_L = L/R</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Inductor energy</div>
+                    <div class="f-eq">U = ½Li²</div>
+                </div>
+                <div class="f-card">
+                    <div class="f-name">Intrinsic conductivity</div>
+                    <div class="f-eq">σ = ni·e·(μ_e + μ_h)</div>
+                </div>
+            </div>
+
+            <div class="topic-card open" style="margin-top:32px;">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="ring ring-most"></div>
+                    <div class="topic-title">🎯 Final Exam Strategy — Read This Before the Exam</div>
+                    <span class="toggle">▾</span>
+                </div>
+                <div class="topic-body">
+                    <h4>PATTERN</h4>
+                    <p>6 questions, answer any 4. Each question = (a) 2 marks + (b) 6.5 marks + (c) 4 marks = 12.5
+                        marks. Total = 50 marks.</p>
+
+                    <h4>EXPECTED QUESTIONS (based on past papers)</h4>
+                    <ul>
+                        <li><strong>Q1 (Magnetism):</strong> (a) Rectangular loop as magnetic dipole [2] (b) Expression
+                            for B at distance x from circular loop [6.5] (c) Electron in magnetic field — orbit radius &
+                            cyclotron frequency [4]</li>
+                        <li><strong>Q2 (Oscillations):</strong> (a) Torsional pendulum properties [2] (b) Forced
+                            harmonic motion — diff equation + max amplitude [6.5] (c) Torsional constant calculation [4]
+                        </li>
+                        <li><strong>Q3 (Waves):</strong> (a) Standing wave on string [2] (b) Energy per unit volume =
+                            2π²n²a²ρ — derivation [6.5] (c) Show y = A cos ωt + A sin ωt satisfies wave equation [4]
+                        </li>
+                        <li><strong>Q4 (Electromagnetism):</strong> (a) Ampere's law statement [2] (b) B at center of
+                            circular loop — derivation [6.5] (c) Bohr model — B field and dipole moment calculation [4]
+                        </li>
+                        <li><strong>Q5 (Coherent Sources/Interference):</strong> (a) Coherent sources sketch [2] (b)
+                            Newton's rings dark/bright rings derivation [6.5] (c) Biprism — find distance between
+                            virtual sources [4]</li>
+                        <li><strong>Q6 (Diffraction/Grating):</strong> (a) Dispersive power definition [2] (b) Intensity
+                            of single slit pattern + dispersive power equation [6.5] (c) Fraunhofer diffraction — find
+                            wavelength [4]</li>
+                    </ul>
+
+                    <h4>CHOOSE YOUR BEST 4</h4>
+                    <p>If you master Q1 (Magnetism), Q2 (Oscillations), Q3 (Waves), and Q4 (Electromagnetism) — you
+                        already have your 4 answers covered from the strongest topics. Q5 and Q6 are backup options.</p>
+
+                    <h4>MARKS DISTRIBUTION TRICK</h4>
+                    <p>In (b) derivation questions worth 6.5 marks: write the starting physical principle, derive step
+                        by step, box the final result. Even partial derivations get partial marks. Never leave a (b)
+                        blank — attempt it.</p>
+
+                    <h4>IMPORTANT CONSTANTS</h4>
+                    <div class="formula-grid">
+                        <div class="f-card">
+                            <div class="f-name">Permeability of free space</div>
+                            <div class="f-eq">μ₀ = 4π × 10⁻⁷ T·m/A</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Electron mass</div>
+                            <div class="f-eq">m_e = 9.11 × 10⁻³¹ kg</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Electron charge</div>
+                            <div class="f-eq">e = 1.6 × 10⁻¹⁹ C</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Boltzmann constant</div>
+                            <div class="f-eq">k = 1.38 × 10⁻²³ J/K</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">kT at 300K (room temp)</div>
+                            <div class="f-eq">kT = 0.026 eV</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">1 eV</div>
+                            <div class="f-eq">= 1.6 × 10⁻¹⁹ J</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">1 Å (Angstrom)</div>
+                            <div class="f-eq">= 10⁻¹⁰ m = 10⁻⁸ cm</div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-name">Speed of light</div>
+                            <div class="f-eq">c = 3 × 10⁸ m/s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div
+        style="background:var(--surface); border-top:1px solid var(--border); padding:20px 40px; text-align:center; color:var(--muted); font-size:13px;">
+        PHY 1115 Study Guide — AUST BSc CSE Year 1 &nbsp;·&nbsp; Good luck Tinni! 🍀
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const btns = document.querySelectorAll('.nav-btn');
+            const labels = ['overview', 'shm', 'waves', 'interference', 'diffraction', 'polarization', 'magnetism', 'emag', 'semiconductor', 'formulas'];
+            const idx = labels.indexOf(id);
+            if (idx >= 0) btns[idx].classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggle(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+
+        // Open all topic cards by default
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.topic-card').forEach(c => c.classList.add('open'));
+        });
+    </script>
+</body>
+
+</html>
